@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة مرجعية | Git & GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171B21;
+    --paper:#F7F5F0;
+    --card:#FFFFFF;
+    --git-orange:#F0502F;
+    --git-orange-dim:#FCE3DB;
+    --hub-purple:#6E40C9;
+    --hub-purple-dim:#EDE5FB;
+    --line:#E4E0D8;
+    --muted:#6B6459;
+    --code-bg:#171B21;
+    --code-text:#F0502F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+
+  /* header */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;
+    padding-bottom:24px;border-bottom:3px solid var(--ink);
+    margin-bottom:26px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-badge{
+    width:52px;height:52px;border-radius:14px;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-badge svg{width:28px;height:28px;}
+  .brand h1{font-size:26px;margin:0;font-weight:900;letter-spacing:-.3px;}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13.5px;font-weight:600;}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:8px 16px;text-align:center;min-width:78px;
+  }
+  .stat b{display:block;font-size:20px;color:var(--git-orange);font-weight:900;}
+  .stat span{font-size:11px;color:var(--muted);font-weight:600;}
+
+  /* nav pills */
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  nav button{
+    font-family:'Cairo',sans-serif;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;
+    cursor:pointer;transition:.15s ease;
+  }
+  nav button:hover{border-color:var(--git-orange);}
+  nav button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  /* sections */
+  section{display:none;}
+  section.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .section-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;}
+  .section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--git-orange);}
+  .section-title h2{font-size:21px;margin:0;font-weight:900;}
+  .section-desc{color:var(--muted);font-size:14px;margin:0 0 20px;font-weight:600;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;position:relative;overflow:hidden;
+    transition:.2s ease;
+  }
+  .card:hover{box-shadow:0 8px 24px rgba(23,27,33,.08);transform:translateY(-2px);}
+  .card h3{
+    margin:0 0 10px;font-size:16.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .badge{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    background:var(--hub-purple-dim);color:var(--hub-purple);
+    padding:3px 9px;border-radius:7px;direction:ltr;white-space:nowrap;
+  }
+  .card p{margin:0 0 10px;font-size:14px;line-height:1.85;color:#31363D;}
+  .card p:last-of-type{margin-bottom:0;}
+  code.inline{
+    font-family:'JetBrains Mono',monospace;background:var(--git-orange-dim);
+    color:var(--git-orange);padding:1px 7px;border-radius:6px;font-size:12.5px;
+    direction:ltr;display:inline-block;font-weight:700;
+  }
+  .cmd{
+    font-family:'JetBrains Mono',monospace;background:var(--code-bg);color:var(--code-text);
+    padding:11px 14px;border-radius:10px;font-size:13px;direction:ltr;text-align:left;
+    margin-top:10px;overflow-x:auto;line-height:1.7;white-space:pre;
+  }
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+  .tag{
+    font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:var(--paper);border:1px solid var(--line);color:var(--muted);
+  }
+
+  /* compare table for merge vs rebase */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:680px){.compare{grid-template-columns:1fr;}}
+  .compare .card ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.9;color:#31363D;}
+  .compare .card.good h3{color:#1a7f37;}
+  .compare .card.bad-title h3{color:var(--git-orange);}
+
+  /* flow visual for git workflow steps */
+  .flow{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;margin-top:6px;}
+  .flow-step{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;min-width:150px;flex:1;position:relative;
+  }
+  .flow-step .num{
+    width:26px;height:26px;border-radius:8px;background:var(--git-orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;
+    margin-bottom:10px;
+  }
+  .flow-step h4{margin:0 0 6px;font-size:14px;font-weight:800;}
+  .flow-step code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--hub-purple);direction:ltr;display:block;}
+  .flow-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;padding:0 6px;}
+  @media (max-width:900px){.flow-arrow{display:none;}}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 12.75c0-5.7-4.5-10.25-10-10.25S2 7.05 2 12.75c0 4.9 3.35 9 7.9 10.05.6.1.8-.25.8-.55v-2c-3.2.7-3.9-1.5-3.9-1.5-.55-1.35-1.3-1.7-1.3-1.7-1.05-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.05 1.75 2.75 1.25 3.4.95.1-.75.4-1.25.75-1.55-2.55-.3-5.25-1.25-5.25-5.55 0-1.25.45-2.25 1.2-3.05-.15-.3-.5-1.5.1-3.1 0 0 .95-.3 3.15 1.15a11 11 0 0 1 5.75 0c2.2-1.45 3.15-1.15 3.15-1.15.6 1.6.25 2.8.1 3.1.75.8 1.2 1.8 1.2 3.05 0 4.3-2.7 5.25-5.3 5.55.4.35.8 1.05.8 2.15v3.2c0 .3.2.65.8.55 4.55-1.05 7.9-5.15 7.9-10.05Z" fill="#fff"/></svg>
+      </div>
+      <div>
+        <h1>Git &amp; GitHub — لوحة مرجعية</h1>
+        <p>ملخص تفاعلي لأهم مفاهيم وأوامر الدورة</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>20+</b><span>أمر ومفهوم</span></div>
+      <div class="stat"><b>6</b><span>أقسام</span></div>
+      <div class="stat"><b>3</b><span>أنواع دمج</span></div>
+    </div>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <div id="sections"></div>
+
+  <footer>مبني من ملخص دورة Git and GitHub — للمراجعة السريعة قبل أي مقابلة أو مشروع</footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    id:'basics', label:'الأساسيات',
+    title:'المفاهيم الأساسية', desc:'ما هو نظام التحكم بالإصدارات، وما الفرق بين Git و GitHub',
+    cards:[
+      {h:'ما هو Version Control؟', badge:'مفهوم', p:['أداة تدير التغيرات المتعلقة بالأكواد والملفات داخل المشروع، وتتبّع كل تعديل بتوقيته الزمني.','تتيح لك تخزين نسخة من الملفات على جهازك أو على أداة الـ control version مثل Git.'], tags:['CVS','SVN','Perforce','Bazaar']},
+      {h:'Git', badge:'Software', p:['برنامج يُستخدم لتطبيق الـ control version، ويُعد من أشهر أنواعه على الإطلاق.']},
+      {h:'Git مقابل GitHub', badge:'مقارنة', p:['Git: نظام تحكم بالإصدارات يدير التغيرات المتعلقة بالأكواد والملفات داخل المشروع محليًا.','GitHub: منصة سحابية لإدارة وتنظيم مستودعات Git، تسمح بمشاركة المشاريع والتعديل عليها من أي جهاز.']},
+    ]
+  },
+  {
+    id:'core-commands', label:'الأوامر الأساسية',
+    title:'بداية المشروع: init · add · commit', desc:'الأوامر الثلاثة التي تبدأ بها أي مشروع Git',
+    cards:[
+      {h:'git init', badge:'git init', p:['ينشئ مستودع (Repository) جديد. يُنشئ مجلدًا خفيًا باسم .git يخزّن كل بيانات المستودع: تاريخ المشروع وسجلات الإصدارات.'], cmd:'git init'},
+      {h:'git add', badge:'git add', p:['يضيف الملفات المحددة إلى منطقة الانتظار (staging area) تمهيدًا لتضمينها في الـ commit القادم.'], cmd:'git add file1.txt file2.txt'},
+      {h:'git commit', badge:'git commit', p:['يحفظ التغييرات الموجودة في منطقة الانتظار بشكل دائم في المستودع، مع رسالة تصف التعديلات — يمكن العودة لهذه النقطة لاحقًا.'], cmd:'git commit -m "أضفت ملفات جديدة"'},
+      {h:'git log', badge:'git log', p:['يعرض سجل الالتزامات (Commits) في الفرع الحالي: الشفرة التعريفية hash، المؤلف، التاريخ، والرسالة التوضيحية.', 'مفيد لفهم تاريخ المستودع وتتبع الأخطاء.'], cmd:'git log --oneline'},
+      {h:'.gitignore', badge:'ملف', p:['ملف يحتوي قائمة بالملفات والمجلدات التي يجب تجاهلها عند تتبع التغييرات — مثل ملفات التكوين أو المعلومات الحساسة أو الملفات المؤقتة.']},
+    ]
+  },
+  {
+    id:'branches', label:'الفروع Branches',
+    title:'العمل بالفروع', desc:'تطوير مسارات مستقلة من التغييرات دون التأثير على المشروع الرئيسي',
+    cards:[
+      {h:'ما هي Branches؟', badge:'مفهوم', p:['تسمح بتطوير مسارات مختلفة من التغييرات على المستودع؛ تأخذ نسخة من المشروع وتعدّل عليها دون التأثير على الفرع الرئيسي، وبعد التأكد من التعديل يمكن دمجه بالمشروع الأساسي.']},
+      {h:'git branch', badge:'git branch', p:['ينشئ فرعًا جديدًا كنسخة من كل شيء في الفرع الحالي (الملفات + السجل)، يُستخدم لتجربة وتطوير ميزات جديدة دون التأثير على الفرع الرئيسي.'], cmd:'git branch new-feature'},
+      {h:'git checkout', badge:'git checkout', p:['يبدّل بين الفروع المختلفة؛ عند تشغيله مع اسم فرع يصبح ذلك الفرع هو النشط للعمل عليه.'], cmd:'git checkout new-feature'},
+      {h:'git switch', badge:'git switch', p:['يقوم بوظيفة git branch و git checkout معًا للتبديل بين الفروع أو الالتزامات.'], cmd:'git switch -c new-feature'},
+      {h:'git branch -d', badge:'حذف', p:['يحذف فرعًا محددًا من المستودع الحالي — يجب الحذر عند استخدامه حتى لا يُفقد عمل غير مدموج بعد.'], cmd:'git branch -d branchname'},
+      {h:'git revert', badge:'git revert', p:['لا يحذف أي تعديلات سابقة، بل ينشئ التزامًا (commit) جديدًا يعكس حالة المستودع قبل التعديلات المحددة.'], cmd:'git revert abc123'},
+    ]
+  },
+  {
+    id:'merging', label:'الدمج Merge',
+    title:'أنواع الدمج وحل التعارضات', desc:'fast-forward · 3-way · squash — وكيفية التعامل مع Merge Conflicts',
+    cards:[
+      {h:'git merge', badge:'git merge', p:['يدمج فرعًا محددًا بفرع آخر، وينشئ commit جديد يحتوي كل التغييرات من الفرعين. يجب الانتقال للفرع الرئيسي أولًا.'], cmd:'git checkout main\ngit merge <branchname>'},
+      {h:'Fast-forward merge', badge:'نوع دمج', p:['يدمج الفرع مباشرة مع الفرع الرئيسي دون إنشاء نقطة تفرع جديدة، ويُستخدم عند عدم وجود أي تغييرات على main.']},
+      {h:'3-way merge', badge:'نوع دمج', p:['يُستخدم عند وجود تغييرات في main؛ ينشئ Git نقطة تفرع جديدة (merge commit) ويحاول دمج التغييرات من الفرعين.']},
+      {h:'Squash merge', badge:'نوع دمج', p:['يدمج كل تعديلات فرع في التزام واحد على فرع آخر — يقلل عدد الالتزامات الزائدة ويحافظ على تاريخ مشروع أنيق ومنظم.']},
+      {h:'Merge Conflicts', badge:'تعارض', p:['تحدث عند تعديل نفس الجزء من ملف في فرعين مختلفين في نفس الوقت. يُبلغ Git المستخدم بالتعارض، ويُحل يدويًا أو بأدوات دمج تلقائية.']},
+    ]
+  },
+  {
+    id:'merge-vs-rebase', label:'Merge مقابل Rebase',
+    title:'متى تستخدم كل واحد؟', desc:'مقارنة سريعة بالمميزات والعيوب',
+    compare:[
+      {cls:'good', h:'Git Merge', pros:['يحافظ على تاريخ خطي للمشروع، ويسهّل تتبع التغييرات.','لا يغيّر الفرع الأصلي أو تاريخ الالتزامات.','طريقة بسيطة ومباشرة لدمج التغييرات.'],
+       cons:['قد يؤدي إلى تاريخ التزامات فوضوي عند دمج فروع متعددة.','ينشئ علامات دمج قد لا تكون ضرورية.','قد يتطلب وقتًا إضافيًا لحل التعارضات.']},
+      {cls:'bad-title', h:'Git Rebase', pros:['تاريخ التزامات أنظف دون علامات دمج غير ضرورية.','عملية تطوير أكثر خطية ويُسر.','يقلل عدد تعارضات الدمج الواجب حلها.'],
+       cons:['يغيّر تاريخ الالتزام الأصلي، فيصعب تتبع التطور.','قد يعقّد التاريخ عند إعادة ترتيب فروع كبيرة.','قد يسبب مشكلات في الفروع المشتركة مع مطورين آخرين.']},
+    ]
+  },
+  {
+    id:'github', label:'GitHub وسير العمل',
+    title:'من الجهاز المحلي إلى GitHub', desc:'خطوات رفع المشروع، ثم Fetch/Pull و Fork/Clone',
+    flow:[
+      {h:'ابدأ المستودع', c:'git init'},
+      {h:'أضف الملفات', c:'git add README.md'},
+      {h:'أول التزام', c:'git commit -m "first commit"'},
+      {h:'أعد تسمية الفرع', c:'git branch -M main'},
+      {h:'اربط المستودع البعيد', c:'git remote add origin <url>'},
+      {h:'ادفع التغييرات', c:'git push -u origin main'},
+    ],
+    cards:[
+      {h:'Git Fetch', badge:'git fetch', p:['يجلب التحديثات الجديدة من المستودع البعيد إلى المحلي، لكن دون دمجها — يتطلب تنفيذ git merge بعده.']},
+      {h:'Git Pull', badge:'git pull', p:['يجلب التحديثات ويدمجها تلقائيًا مع النسخة المحلية (fetch + merge في خطوة واحدة).']},
+      {h:'Fork', badge:'نسخ عن بُعد', p:['ينشئ نسخة من مستودع موجود في حساب آخر — للتعديل عليه بحرية ثم إرسال Pull Request للمستودع الأصلي.']},
+      {h:'Clone', badge:'نسخ محلي', p:['ينشئ نسخة من مستودع موجود على الإنترنت وتخزينها على جهازك للعمل عليها محليًا.']},
+    ]
+  },
+];
+
+const nav = document.getElementById('nav');
+const sectionsEl = document.getElementById('sections');
+
+DATA.forEach((sec,i)=>{
+  const btn = document.createElement('button');
+  btn.textContent = sec.label;
+  btn.className = i===0 ? 'active' : '';
+  btn.onclick = ()=> show(sec.id);
+  nav.appendChild(btn);
+
+  const s = document.createElement('section');
+  s.id = 'sec-'+sec.id;
+  s.className = i===0 ? 'active':'';
+
+  let inner = `<div class="section-title"><span class="dot"></span><h2>${sec.title}</h2></div><p class="section-desc">${sec.desc}</p>`;
+
+  if(sec.flow){
+    inner += `<div class="flow">` + sec.flow.map((f,idx)=>{
+      const step = `<div class="flow-step"><div class="num">${idx+1}</div><h4>${f.h}</h4><code>${f.c}</code></div>`;
+      return idx < sec.flow.length-1 ? step + `<div class="flow-arrow">←</div>` : step;
+    }).join('') + `</div><div style="height:24px"></div>`;
+  }
+
+  if(sec.compare){
+    inner += `<div class="compare">` + sec.compare.map(c=>`
+      <div class="card ${c.cls}">
+        <h3>${c.h}</h3>
+        <p style="font-weight:800;color:#1a7f37;margin-bottom:4px;">✓ المميزات</p>
+        <ul>${c.pros.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <p style="font-weight:800;color:var(--git-orange);margin:14px 0 4px;">✗ العيوب</p>
+        <ul>${c.cons.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>`).join('') + `</div>`;
+  }
+
+  if(sec.cards){
+    inner += `<div class="grid">` + sec.cards.map(c=>`
+      <div class="card">
+        <h3>${c.h}${c.badge?`<span class="badge">${c.badge}</span>`:''}</h3>
+        ${c.p.map(t=>`<p>${t}</p>`).join('')}
+        ${c.cmd?`<div class="cmd">${c.cmd}</div>`:''}
+        ${c.tags?`<div class="tag-row">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+      </div>`).join('') + `</div>`;
+  }
+
+  s.innerHTML = inner;
+  sectionsEl.appendChild(s);
+});
+
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  [...nav.children].find(b=>b.textContent === DATA.find(d=>d.id===id).label).classList.add('active');
+}
+</script>
+</body>
+</html>
